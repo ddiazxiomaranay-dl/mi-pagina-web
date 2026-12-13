@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060818">
+  <title>Tus datos, tus derechos | Protección de Datos Personales en el Perú</title>
+  <meta name="description" content="Conoce la Ley N.° 29733, su Reglamento (D.S. 016-2024-JUS), los derechos ARCO y cómo proteger tu privacidad en aplicaciones móviles.">
+
+  <!-- Tipografías (Google Fonts) e íconos (FontAwesome) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+  <!-- Hoja de estilos propia -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Barra de progreso de lectura -->
+  <div class="progreso" id="progreso"></div>
+
+  <!-- ================= NAVEGACIÓN ================= -->
+  <header class="nav" id="nav">
+    <div class="contenedor nav__fila">
+      <a class="nav__marca" href="#inicio">
+        <span class="nav__logo"><i class="fa-solid fa-shield-halved"></i></span>
+        Tus datos, tus derechos
+      </a>
+      <button class="nav__boton" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <nav class="nav__menu" id="menu" aria-label="Principal">
+        <a href="#datos">Datos personales</a>
+        <a href="#ley">La Ley 29733</a>
+        <a href="#arco">Derechos ARCO</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#consejos">Consejos</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= 1. PORTADA ================= -->
+  <section class="hero" id="inicio">
+    <div class="hero__orbe hero__orbe--1"></div>
+    <div class="hero__orbe hero__orbe--2"></div>
+    <div class="contenedor hero__rejilla">
+      <div class="hero__texto">
+        <span class="etiqueta"><i class="fa-solid fa-scale-balanced"></i> Ley N.° 29733 · D.S. N.° 016-2024-JUS</span>
+        <h1>Antes de tocar <span class="degradado">“Permitir”</span>, piensa en tus datos</h1>
+        <p>Cada aplicación que instalas puede recoger información sobre ti. Conoce lo que la ley peruana te garantiza y aprende a ejercer tus derechos con confianza.</p>
+        <div class="hero__acciones">
+          <a class="btn btn--principal" href="#ley">Conoce la ley <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="btn btn--borde" href="#arco">Tus derechos ARCO</a>
+        </div>
+        <ul class="hero__cifras">
+          <li><strong>N = 100</strong><span>usuarios encuestados</span></li>
+          <li><strong>2020–2025</strong><span>periodo de estudio</span></li>
+          <li><strong>8</strong><span>principios rectores</span></li>
+        </ul>
+      </div>
+
+      <!-- Simulación interactiva de un permiso de app -->
+      <aside class="telefono" aria-label="Ejemplo interactivo de permiso">
+        <div class="telefono__barra"><span></span></div>
+        <div class="permiso">
+          <div class="permiso__icono"><i class="fa-solid fa-address-book"></i></div>
+          <h3>¿Permitir que “Linterna Pro” acceda a tus contactos?</h3>
+          <button class="permiso__btn" data-resultado="mal">Permitir</button>
+          <button class="permiso__btn permiso__btn--principal" data-resultado="bien">No permitir</button>
+          <p class="permiso__resp" id="permisoResp" aria-live="polite">Es un ejemplo. ¿Qué elegirías?</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main>
+    <!-- ================= 2. DATOS PERSONALES ================= -->
+    <section class="seccion" id="datos">
+      <div class="contenedor">
+        <div class="encabezado revelar">
+          <span class="etiqueta">Lo básico</span>
+          <h2>¿Qué son los <span class="degradado">datos personales</span>?</h2>
+          <p>Es toda información que te identifica o permite identificarte, ya sea sola o combinada con otros datos. En una app, muchos se recogen sin que lo notes.</p>
+        </div>
+
+        <div class="rejilla rejilla--4">
+          <article class="item vidrio revelar">
+            <span class="icono"><i class="fa-solid fa-id-card"></i></span>
+            <h3>Identificación</h3>
+            <p>Nombre, DNI, fotografía, firma y dirección.</p>
+          </article>
+          <article class="item vidrio revelar">
+            <span class="icono"><i class="fa-solid fa-mobile-screen"></i></span>
+            <h3>Contacto y digitales</h3>
+            <p>Teléfono, correo, dirección IP e identificadores del dispositivo.</p>
+          </article>
+          <article class="item vidrio revelar">
+            <span class="icono"><i class="fa-solid fa-location-dot"></i></span>
+            <h3>Hábitos y ubicación</h3>
+            <p>Recorridos, compras y preferencias vinculadas a tu persona.</p>
+          </article>
+          <article class="item item--sensible vidrio revelar">
+            <span class="icono icono--alerta"><i class="fa-solid fa-fingerprint"></i></span>
+            <h3>Datos sensibles</h3>
+            <p>Biometría, salud, ingresos, origen étnico, creencias y vida sexual. Requieren mayor protección.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. LA LEY 29733 ================= -->
+    <section class="seccion seccion--banda" id="ley">
+      <div class="contenedor">
+        <div class="encabezado revelar">
+          <span class="etiqueta">Marco legal peruano</span>
+          <h2>La Ley N.° 29733 y su <span class="degradado">Reglamento</span></h2>
+          <p>Es la norma que regula cómo se recogen, usan y almacenan los datos personales, tanto en empresas privadas como en entidades públicas. Su objetivo es garantizar el derecho fundamental a la protección de datos personales, previsto en el artículo 2, numeral 6, de la Constitución.</p>
+        </div>
+
+        <!-- Línea de tiempo -->
+        <ol class="tiempo revelar">
+          <li>
+            <span class="tiempo__anio">2011</span>
+            <h3>Nace la Ley</h3>
+            <p>Se publica la Ley N.° 29733, Ley de Protección de Datos Personales.</p>
+          </li>
+          <li>
+            <span class="tiempo__anio">2013</span>
+            <h3>Primer reglamento</h3>
+            <p>El D.S. N.° 003-2013-JUS desarrolla la ley y fija sus procedimientos.</p>
+          </li>
+          <li>
+            <span class="tiempo__anio">2024</span>
+            <h3>Nuevo reglamento</h3>
+            <p>Se aprueba el D.S. N.° 016-2024-JUS, que actualiza las reglas para el entorno digital.</p>
+          </li>
+          <li class="tiempo__actual">
+            <span class="tiempo__anio">2025</span>
+            <h3>Entra en vigencia</h3>
+            <p>El nuevo reglamento se aplica desde el 30 de marzo de 2025.</p>
+          </li>
+        </ol>
+
+        <!-- Alcance y obligaciones -->
+        <div class="rejilla rejilla--2 espacio">
+          <article class="bloque vidrio revelar">
+            <span class="icono"><i class="fa-solid fa-globe"></i></span>
+            <h3>¿A quién se aplica?</h3>
+            <p>A empresas y entidades que tratan datos personales en el Perú. El nuevo reglamento también alcanza a quienes no tienen sede en el país pero ofrecen bienes o servicios a personas ubicadas en el Perú, o analizan su comportamiento para elaborar perfiles.</p>
+            <p class="bloque__dato"><i class="fa-solid fa-mobile-screen-button"></i> Esto incluye a muchas aplicaciones móviles extranjeras.</p>
+          </article>
+          <article class="bloque vidrio revelar">
+            <span class="icono"><i class="fa-solid fa-list-check"></i></span>
+            <h3>¿Qué deben hacer las empresas?</h3>
+            <ul class="lista-check">
+              <li>Pedir tu consentimiento libre, previo, expreso, informado e inequívoco (por escrito si son datos sensibles).</li>
+              <li>Usar tus datos solo para la finalidad que te informaron.</li>
+              <li>Proteger tu información con medidas de seguridad.</li>
+              <li>Atender tus derechos ARCO dentro de los plazos legales.</li>
+              <li>Comunicar las brechas de seguridad en un máximo de 48 horas, según el nuevo reglamento.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Principios -->
+        <h3 class="subtitulo revelar">Los 8 principios rectores</h3>
+        <div class="rejilla rejilla--principios">
+          <article class="principio vidrio revelar"><span><i class="fa-solid fa-gavel"></i></span><h4>Legalidad</h4><p>Prohíbe recoger datos por medios fraudulentos, desleales o ilícitos.</p></article>
+          <article class="principio vidrio revelar"><span><i class="fa-solid fa-circle-check"></i></span><h4>Consentimiento</h4><p>Tu autorización debe ser libre, previa, expresa, informada e inequívoca.</p></article>
+          <article class="principio vidrio revelar"><span><i class="fa-solid fa-bullseye"></i></span><h4>Finalidad</h4><p>Los datos se usan para un fin determinado, explícito y lícito.</p></article>
+          <article class="principio vidrio revelar"><span><i class="fa-solid fa-scale-unbalanced-flip"></i></span><h4>Proporcionalidad</h4><p>Solo se piden los datos adecuados, relevantes y no excesivos.</p></article>
+          <article class="principio vidrio revelar"><span><i class="fa-solid fa-spell-check"></i></span><h4>Calidad</h4><p>Los datos deben ser veraces, exactos y estar actualizados.</p></article>
+          <article class="principio vidrio revelar"><span><i class="fa-solid fa-lock"></i></span><h4>Seguridad</h4><p>Exige medidas técnicas, organizativas y legales para protegerlos.</p></article>
+          <article class="principio vidrio revelar"><span><i class="fa-solid fa-bullhorn"></i></span><h4>Disposición de recurso</h4><p>Puedes reclamar por la vía administrativa o judicial.</p></article>
+          <article class="principio vidrio revelar"><span><i class="fa-solid fa-earth-americas"></i></span><h4>Nivel de protección adecuado</h4><p>Al enviar datos al extranjero, se debe garantizar una protección equivalente.</p></article>
+        </div>
+
+        <!-- Autoridad y sanciones -->
+        <div class="autoridad vidrio revelar">
+          <span class="icono"><i class="fa-solid fa-building-columns"></i></span>
+          <div>
+            <h3>Autoridad Nacional de Protección de Datos Personales (ANPD)</h3>
+            <p>Depende del Ministerio de Justicia y Derechos Humanos. Fiscaliza el cumplimiento de la ley, atiende reclamos y puede imponer multas y ordenar medidas correctivas.</p>
+          </div>
+        </div>
+
+        <h3 class="subtitulo revelar">Sanciones por incumplir la ley</h3>
+        <div class="rejilla rejilla--3">
+          <article class="sancion sancion--leve vidrio revelar">
+            <span class="sancion__nivel">Infracción leve</span>
+            <strong>0,5 a 5 UIT</strong>
+            <p>Incumplimientos formales u obligaciones de menor gravedad.</p>
+          </article>
+          <article class="sancion sancion--grave vidrio revelar">
+            <span class="sancion__nivel">Infracción grave</span>
+            <strong>Más de 5 a 50 UIT</strong>
+            <p>Por ejemplo, tratar datos personales sin consentimiento.</p>
+          </article>
+          <article class="sancion sancion--muy vidrio revelar">
+            <span class="sancion__nivel">Infracción muy grave</span>
+            <strong>Más de 50 a 100 UIT</strong>
+            <p>Por ejemplo, recopilar datos por medios fraudulentos o ilícitos.</p>
+          </article>
+        </div>
+        <p class="pie-nota revelar">UIT = Unidad Impositiva Tributaria, cuyo valor se actualiza cada año.</p>
+      </div>
+    </section>
+
+    <!-- ================= 4. DERECHOS ARCO ================= -->
+    <section class="seccion" id="arco">
+      <div class="contenedor">
+        <div class="encabezado revelar">
+          <span class="etiqueta">Tu poder como titular</span>
+          <h2>Tus derechos <span class="degradado">ARCO</span></h2>
+          <p>Puedes pedir a cualquier empresa o entidad que trate tus datos que respete estos derechos. Los plazos se cuentan en días hábiles y, en casos justificados, pueden ampliarse una vez.</p>
+        </div>
+
+        <div class="rejilla rejilla--4">
+          <article class="tarjeta vidrio revelar" tabindex="0">
+            <span class="tarjeta__letra">A</span>
+            <span class="tarjeta__icono"><i class="fa-solid fa-eye"></i></span>
+            <h3>Acceso</h3>
+            <p>Saber qué datos tuyos tienen, cómo los obtuvieron, para qué los usan y con quién los comparten.</p>
+            <span class="tarjeta__plazo"><i class="fa-regular fa-clock"></i> Hasta 20 días hábiles</span>
+          </article>
+          <article class="tarjeta vidrio revelar" tabindex="0">
+            <span class="tarjeta__letra">R</span>
+            <span class="tarjeta__icono"><i class="fa-solid fa-pen-to-square"></i></span>
+            <h3>Rectificación</h3>
+            <p>Corregir o actualizar datos que sean inexactos, incompletos o estén desactualizados.</p>
+            <span class="tarjeta__plazo"><i class="fa-regular fa-clock"></i> Hasta 10 días hábiles</span>
+          </article>
+          <article class="tarjeta vidrio revelar" tabindex="0">
+            <span class="tarjeta__letra">C</span>
+            <span class="tarjeta__icono"><i class="fa-solid fa-trash-can"></i></span>
+            <h3>Cancelación</h3>
+            <p>Solicitar que supriman tus datos cuando ya no sean necesarios o retires tu consentimiento. Existen excepciones legales.</p>
+            <span class="tarjeta__plazo"><i class="fa-regular fa-clock"></i> Hasta 10 días hábiles</span>
+          </article>
+          <article class="tarjeta vidrio revelar" tabindex="0">
+            <span class="tarjeta__letra">O</span>
+            <span class="tarjeta__icono"><i class="fa-solid fa-hand"></i></span>
+            <h3>Oposición</h3>
+            <p>Negarte a un tratamiento de tus datos cuando existan motivos fundados y legítimos.</p>
+            <span class="tarjeta__plazo"><i class="fa-regular fa-clock"></i> Hasta 10 días hábiles</span>
+          </article>
+        </div>
+
+        <!-- Cómo ejercerlos -->
+        <div class="pasos vidrio revelar">
+          <h3>¿Cómo ejercerlos?</h3>
+          <ol>
+            <li><span>1</span><div><strong>Solicítalo por escrito</strong><p>Dirígete al titular del banco de datos o responsable de la app, indicando qué derecho ejerces.</p></div></li>
+            <li><span>2</span><div><strong>Espera la respuesta</strong><p>La empresa debe responderte dentro del plazo que corresponde a cada derecho.</p></div></li>
+            <li><span>3</span><div><strong>Reclama si no responde</strong><p>Puedes acudir a la ANPD para que revise tu caso.</p></div></li>
+          </ol>
+          <p class="pasos__extra"><i class="fa-solid fa-circle-plus"></i> El reglamento también reconoce el derecho a la <strong>portabilidad</strong> de tus datos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. RESULTADOS ================= -->
+    <section class="seccion seccion--banda" id="resultados">
+      <div class="contenedor">
+        <div class="encabezado revelar">
+          <span class="etiqueta">Nuestra investigación</span>
+          <h2>La paradoja de la <span class="degradado">privacidad</span></h2>
+          <p>Encuestamos a 100 usuarios de aplicaciones móviles (N = 100). Creer que la información es clara no significa conocerla.</p>
+        </div>
+
+        <div class="resultados">
+          <div class="panel vidrio revelar">
+            <div class="barra-grupo">
+              <div class="barra__cab">
+                <span><i class="fa-regular fa-face-smile"></i> Consideran clara la información</span>
+                <strong><span data-contar="81">0</span>%</strong>
+              </div>
+              <div class="barra" role="img" aria-label="81 por ciento"><span class="barra__relleno" data-valor="81"></span></div>
+            </div>
+
+            <div class="barra-grupo">
+              <div class="barra__cab">
+                <span><i class="fa-solid fa-graduation-cap"></i> Conocimiento real (promedio de acierto)</span>
+                <strong><span data-contar="53">0</span>%</strong>
+              </div>
+              <div class="barra" role="img" aria-label="53 por ciento"><span class="barra__relleno barra__relleno--morado" data-valor="53"></span></div>
+            </div>
+
+            <p class="panel__nota">Son dos medidas distintas: una refleja lo que los usuarios <em>perciben</em> y la otra lo que realmente <em>saben</em>.</p>
+          </div>
+
+          <div class="panel vidrio revelar">
+            <h3>Saber no siempre se traduce en actuar</h3>
+            <div class="rho">
+              <span class="rho__valor">ρ = 0,284</span>
+              <span class="rho__tag">Correlación débil</span>
+            </div>
+            <div class="escala" role="img" aria-label="Correlación de 0,284 en una escala de 0 a 1">
+              <span class="escala__marca" data-pos="28.4"></span>
+            </div>
+            <div class="escala__extremos"><span>0 · Sin relación</span><span>1 · Relación perfecta</span></div>
+            <p class="panel__nota">Quienes saben más tienden a proteger algo más sus datos, pero la relación entre conocimiento y comportamiento es limitada.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. CONSEJOS ================= -->
+    <section class="seccion" id="consejos">
+      <div class="contenedor">
+        <div class="encabezado revelar">
+          <span class="etiqueta">Actúa hoy</span>
+          <h2>5 consejos para <span class="degradado">proteger tu privacidad</span></h2>
+          <p>Pequeñas acciones que puedes hacer ahora mismo en tu celular.</p>
+        </div>
+
+        <div class="rejilla rejilla--consejos">
+          <article class="consejo vidrio revelar"><span class="consejo__num">01</span><span class="icono"><i class="fa-solid fa-sliders"></i></span><h3>Revisa los permisos</h3><p>Desde los ajustes, retira el acceso a cámara, micrófono, contactos o ubicación si la app no lo necesita.</p></article>
+          <article class="consejo vidrio revelar"><span class="consejo__num">02</span><span class="icono"><i class="fa-solid fa-file-contract"></i></span><h3>Lee la política de privacidad</h3><p>Busca qué datos recogen, para qué los usan, con quién los comparten y cómo ejercer tus derechos.</p></article>
+          <article class="consejo vidrio revelar"><span class="consejo__num">03</span><span class="icono"><i class="fa-solid fa-user-lock"></i></span><h3>Activa el doble factor</h3><p>Usa una app autenticadora cuando sea posible y nunca compartas tus códigos de verificación.</p></article>
+          <article class="consejo vidrio revelar"><span class="consejo__num">04</span><span class="icono"><i class="fa-solid fa-key"></i></span><h3>Usa contraseñas únicas</h3><p>No repitas claves entre servicios. Un gestor de contraseñas te ayuda a manejarlas.</p></article>
+          <article class="consejo vidrio revelar"><span class="consejo__num">05</span><span class="icono"><i class="fa-solid fa-arrows-rotate"></i></span><h3>Actualiza y depura tus apps</h3><p>Instala actualizaciones, descarga solo de tiendas oficiales y elimina las apps que ya no usas junto con sus cuentas.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="contenedor footer__rejilla">
+      <div>
+        <h3><i class="fa-solid fa-shield-halved"></i> Tus datos, tus derechos</h3>
+        <p>Proyecto basado en la investigación “Conocimiento sobre privacidad de datos y comportamiento de los usuarios de aplicaciones móviles, 2020–2025”.</p>
+      </div>
+      <div>
+        <h4>Autores</h4>
+        <ul>
+          <li>Alvarado</li>
+          <li>De la Cruz</li>
+          <li>Fernandez</li>
+          <li>Guerrero</li>
+          <li>Terrones</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Institución</h4>
+        <p>Universidad Señor de Sipán<br>Escuela de Ingeniería de Sistemas</p>
+        <p><a href="https://www.gob.pe/anpd" target="_blank" rel="noopener">Autoridad Nacional de Protección de Datos Personales <i class="fa-solid fa-arrow-up-right-from-square"></i></a></p>
+      </div>
+    </div>
+    <div class="contenedor footer__legal">
+      Contenido educativo; no constituye asesoría legal.
+    </div>
+  </footer>
+
+  <!-- Botón volver arriba -->
+  <a href="#inicio" class="subir" id="subir" aria-label="Volver arriba"><i class="fa-solid fa-chevron-up"></i></a>
+
+  <!-- Script propio -->
+  <script src="js/main.js"></script>
+</body>
+</html>
